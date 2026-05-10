@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone Gadget Store | Upgrade Your Tech Life</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-bg: #0b0c10;
+            --secondary-bg: #1f2833;
+            --card-bg: #15191f;
+            --neon-blue: #66fcf1;
+            --neon-purple: #b537f2;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --accent-red: #ff4d4d;
+            --success-green: #2ecc71;
+            --font-main: 'Poppins', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--neon-blue);
+            color: var(--primary-bg);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .btn-fill {
+            background: var(--neon-blue);
+            color: var(--primary-bg);
+        }
+
+        .btn-fill:hover {
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(102, 252, 241, 0.1);
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--neon-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--neon-blue);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.9)), 
+                        url('https://picsum.photos/seed/techhero/1920/1080.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--neon-blue);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Product Cards & Grids --- */
+        .products-section {
+            padding: 80px 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.15);
+            border-color: var(--neon-blue);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .badge-new {
+            background-color: var(--neon-blue);
+            color: var(--primary-bg);
+        }
+
+        .badge-sale {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        .badge-best {
+            background-color: var(--neon-purple);
+            color: white;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .price-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+        }
+
+        .old-price {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(102, 252, 241, 0.1);
+            color: var(--neon-blue);
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .card-btn:hover {
+            background: var(--neon-blue);
+            color: var(--primary-bg);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.4);
+        }
+
+        /* --- Offers Section Specifics --- */
+        #offers {
+            background-color: var(--secondary-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #offers::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--accent-red);
+            filter: blur(100px);
+            opacity: 0.2;
+        }
+
+        .offer-banner {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .offer-banner h2 {
+            font-size: 2rem;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px rgba(255, 77, 77, 0.2); }
+            50% { text-shadow: 0 0 20px rgba(255, 77, 77, 0.8); }
+            100% { text-shadow: 0 0 10px rgba(255, 77, 77, 0.2); }
+        }
+
+        /* --- Delivery & Payment --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--neon-purple);
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .pay-icon {
+            background: var(--text-main);
+            color: var(--primary-bg);
+            width: 60px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .payment-note {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--success-green);
+            font-size: 0.9rem;
+        }
+
+        /* --- About & Contact --- */
+        .about-section {
+            background: linear-gradient(rgba(11, 12, 16, 0.9), rgba(11, 12, 16, 0.9)),
+                        url('https://picsum.photos/seed/setup/1920/600.jpg') fixed center/cover;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-radius: 5px;
+            font-family: var(--font-main);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 8px rgba(102, 252, 241, 0.3);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #050608;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-blue);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--neon-blue);
+            color: var(--primary-bg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simple hiding for non-JS version. In real world, use checkbox hack or JS */
+            }
+            
+            /* Simple mobile menu substitute for no-js: just stack or scroll */
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">TechZone <span>Store</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#new-arrivals">New Arrivals</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. Homepage / Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Upgrade Your <br><span>Tech Life Today</span></h1>
+            <p>Discover the latest gadgets at unbeatable prices. Experience the future with our premium selection of electronics.</p>
+            <a href="#products" class="btn btn-fill">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- 2. New Arrivals -->
+    <section id="new-arrivals" class="products-section">
+        <div class="container">
+            <h2 class="section-title">New Arrivals</h2>
+            <p class="section-subtitle">Check out the latest tech hitting the shelves</p>
+            
+            <div class="grid-container">
+                <!-- Product 1 -->
+                <article class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/smartphone1/400/300.jpg" alt="Latest Smartphone">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Smartphones</div>
+                            <h3 class="card-title">UltraPhone X Pro</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 185,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/laptop1/400/300.jpg" alt="Gaming Laptop">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Laptops</div>
+                            <h3 class="card-title">Blade Gaming Laptop</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 325,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/watch1/400/300.jpg" alt="Smartwatch">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Wearables</div>
+                            <h3 class="card-title">FitTrack Pro Watch</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 25,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="product-card">
+                    <div class="badge badge-new">New</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/headphone1/400/300.jpg" alt="Headphones">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Audio</div>
+                            <h3 class="card-title">Sonic Bass Headset</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 45,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Special Offers -->
+    <section id="offers" class="products-section">
+        <div class="container">
+            <div class="offer-banner">
+                <h2>Hot Deals & Special Offers</h2>
+                <p>Limited Time Deals! Grab them before they are gone.</p>
+            </div>
+
+            <div class="grid-container">
+                <!-- Offer Product 1 -->
+                <article class="product-card">
+                    <div class="badge badge-sale">-20% OFF</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/keyboard/400/300.jpg" alt="Gaming Keyboard">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Gaming Accessories</div>
+                            <h3 class="card-title">MechStrike RGB Keyboard</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 12,000</span>
+                                <span class="old-price">Rs. 15,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Add to Cart</button>
+                    </div>
+                </article>
+
+                <!-- Offer Product 2 -->
+                <article class="product-card">
+                    <div class="badge badge-sale">-15% OFF</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/mouse/400/300.jpg" alt="Gaming Mouse">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Gaming Accessories</div>
+                            <h3 class="card-title">Precision Pro Mouse</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 8,500</span>
+                                <span class="old-price">Rs. 10,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Add to Cart</button>
+                    </div>
+                </article>
+
+                <!-- Offer Product 3 -->
+                <article class="product-card">
+                    <div class="badge badge-sale">-30% OFF</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/speaker/400/300.jpg" alt="Bluetooth Speaker">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Audio</div>
+                            <h3 class="card-title">Portable BoomBox</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 14,000</span>
+                                <span class="old-price">Rs. 20,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Add to Cart</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            
+            <!-- Categories Visual List -->
+            <div style="text-align: center; margin-bottom: 30px; flex-wrap: wrap; display: flex; justify-content: center; gap: 10px;">
+                <span class="badge" style="position: static; background: #333; color: #fff; border: 1px solid #555;">Smartphones</span>
+                <span class="badge" style="position: static; background: #333; color: #fff; border: 1px solid #555;">Laptops</span>
+                <span class="badge" style="position: static; background: #333; color: #fff; border: 1px solid #555;">Audio</span>
+                <span class="badge" style="position: static; background: #333; color: #fff; border: 1px solid #555;">Wearables</span>
+                <span class="badge" style="position: static; background: #333; color: #fff; border: 1px solid #555;">Gaming</span>
+            </div>
+
+            <div class="grid-container">
+                <!-- Product 5 (Best Seller) -->
+                <article class="product-card">
+                    <div class="badge badge-best">Best Seller</div>
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/tablet/400/300.jpg" alt="Tablet">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Laptops & Tabs</div>
+                            <h3 class="card-title">TechZone Tab Air</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 95,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+
+                <!-- Product 6 -->
+                <article class="product-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/drone/400/300.jpg" alt="Drone">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Gadgets</div>
+                            <h3 class="card-title">SpyCam Drone 4K</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 65,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+
+                 <!-- Product 7 -->
+                 <article class="product-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/vr/400/300.jpg" alt="VR Headset">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Gaming</div>
+                            <h3 class="card-title">Oculus VR Headset</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 150,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+
+                 <!-- Product 8 -->
+                 <article class="product-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://picsum.photos/seed/camera/400/300.jpg" alt="Camera">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-category">Photography</div>
+                            <h3 class="card-title">DSLR Pro Alpha</h3>
+                            <div class="price-box">
+                                <span class="current-price">Rs. 210,000</span>
+                            </div>
+                        </div>
+                        <button class="card-btn">Buy Now</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Delivery Information -->
+    <section id="delivery" class="products-section" style="background-color: var(--secondary-bg);">
+        <div class="container">
+            <h2 class="section-title">Delivery Information</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-truck info-icon"></i>
+                    <h3>Islandwide Delivery 🇱🇰</h3>
+                    <p>We deliver to all corners of Sri Lanka.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock info-icon"></i>
+                    <h3>Delivery Time</h3>
+                    <p>Colombo: 1-2 Days<br>Other Areas: 2-5 Days</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-tags info-icon"></i>
+                    <h3>Delivery Charges</h3>
+                    <p>Free for orders above Rs. 10,000<br>Standard: Rs. 300</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Payment Methods -->
+    <section id="payment" class="products-section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Payment Methods</h2>
+            <p class="section-subtitle">Secure and reliable payment options available for all orders.</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-money-bill-wave info-icon"></i>
+                    <h3>Cash on Delivery</h3>
+                    <p>Pay when you receive your item.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-credit-card info-icon"></i>
+                    <h3>Card Payment</h3>
+                    <p>Visa / MasterCard Supported.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-mobile-alt info-icon"></i>
+                    <h3>Mobile Payment</h3>
+                    <p>eZ Cash / mCash / Genie.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-university info-icon"></i>
+                    <h3>Bank Transfer</h3>
+                    <p>Direct bank deposits accepted.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-text">
+                <h2 class="section-title" style="margin-bottom: 20px; font-size: 2rem;">About TechZone</h2>
+                <p>TechZone is your trusted online gadget store offering high-quality electronics at affordable prices across Sri Lanka. We are dedicated to bringing you the latest technology from global brands with unmatched after-sales service.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section id="contact" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Have a question? Reach out to us.</p>
+            
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" class="form-control" placeholder="How can we help?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-fill" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">TechZone <span>Store</span></div>
+                    <p style="margin-top: 15px; color: var(--text-muted); font-size: 0.9rem;">
+                        Your number one source for all things tech in Sri Lanka.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Shop</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechZone Gadget Store. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
